@@ -23,9 +23,11 @@ input,select,textarea{width:100%;min-height:48px;border:1.5px solid #777;border-
 .add{border:1.5px dashed var(--c);color:var(--c);background:#fff;border-radius:8px;min-height:46px;padding:0 16px;font-weight:700}</style>
 <section id="form"></section>
 <style>#msg{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--s);border-radius:8px;padding:14px;margin:8px 0 14px}
-.go{display:block;text-align:center;text-decoration:none;background:var(--c);color:#fff;font-weight:700;font-size:20px;padding:15px;border-radius:8px}.two{display:flex;gap:10px;margin:10px 0 8px}.two button{flex:1;min-height:48px;background:#fff;border:1.5px solid var(--k);border-radius:8px;font-weight:700}#say{min-height:26px;margin:0 0 40px}.tip{font-size:15.5px;margin:0 0 12px}</style>
+.go{display:block;text-align:center;text-decoration:none;background:var(--c);color:#fff;font-weight:700;font-size:20px;padding:15px;border-radius:8px}.two{display:flex;gap:10px;margin:10px 0 8px}.two button{flex:1;min-height:48px;background:#fff;border:1.5px solid var(--k);border-radius:8px;font-weight:700}#say{min-height:26px;margin:0 0 40px}.tip{font-size:15.5px;margin:0 0 12px}.warn{border:2px solid var(--c);border-radius:8px;padding:12px 14px;margin:0 0 12px}.warn>b:first-child{display:block;color:var(--c)}.after{margin:12px 0 0}</style>
 <h2>Your message</h2><div id="msg"></div><p class="tip" id="tip"></p>
+<div class="warn"><b>Before you tap Send</b>Open WhatsApp and go into the <b class="i">farm group</b>. Then come back here.</div>
 <a class="go" id="go" target="_blank" rel="noopener" href="https://wa.me/">Send on WhatsApp</a>
+<p class="after"><b>Check the name at the top of the chat.</b> Not the farm group? Do not send. Close WhatsApp fully, come back here, tap Send again and pick the farm group.</p>
 <div class="two"><button id="copy">Copy message</button><button id="clear">Clear this form</button></div><p id="say" role="status"></p>
 </main>
 <script>{
@@ -99,7 +101,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(z.add){D()[z.add].push({});draw()}else if(z.del){const[k,i]=z.del.split('.');D()[k].splice(+i,1);draw()}});
 $('clear').onclick=()=>{const b=$('clear');if(b.dataset.sure){S.d[S.tab]={};delete b.dataset.sure;b.textContent='Clear this form';draw();scrollTo(0,0)}else{b.dataset.sure=1;b.textContent='Tap again to clear';setTimeout(()=>{delete b.dataset.sure;b.textContent='Clear this form'},4000)}};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(text());$('say').textContent='Copied. Open the WhatsApp group and paste it.'}catch{const r=document.createRange();r.selectNodeContents($('msg'));getSelection().removeAllRanges();getSelection().addRange(r);$('say').textContent='Message selected. Press Copy, then paste it in the group.'}};
-$('go').addEventListener('click',()=>{out();$('say').textContent='Choose the farm group, then press send. When it has gone, clear this form.'});
+$('go').addEventListener('click',()=>{out();$('say').textContent='Check it is the farm group, then press send. When it has gone, clear this form.'});
 const ok=s=>s&&F[s.tab]&&s.d?{tab:s.tab,d:{...blank().d,...s.d}}:null;
 const start=h=>{let l;try{l=JSON.parse(localStorage.getItem(K))}catch{}S=ok(h)||ok(l)||blank();draw()};
 const H=window.claude?.hot;H?.snapshot?.(()=>S);H?.ready?H.ready(start):start(H?.data);
